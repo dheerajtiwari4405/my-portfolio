@@ -436,10 +436,10 @@ const projectsData = [
     githubLink: " https://dheerajtiwari4405.github.io/to-do-list-app/"
   },
   {
-    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=450&fit=crop",
-    projectName: "SaaS Analytics",
-    description: "Clean dashboard interface for tracking metrics and growth.",
-    githubLink: "https://github.com/dheerajtiwari4405/saas-analytics"
+    image: "https://plus.unsplash.com/premium_photo-1719360604085-06a1735d75c1?q=80&w=784&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    projectName: "2048 Game",
+    description: "A classic 2048 game implemented in JavaScript.",
+    githubLink: " https://dheerajtiwari4405.github.io/2048-Game/"
   },
   {
     image: "https://images.unsplash.com/photo-1768839721891-6d9d04f9badd?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
