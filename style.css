@@ -1,288 +1,596 @@
+/* ============================================================================
+   1. ROOT VARIABLES & GLOBAL BASE STYLES
+   Kaam: Theme colors aur poore page ka basic scroll/font/background setup
+   ============================================================================ */
 :root {
-        --primary: #6366f1;
-        --secondary: #ec4899;
-        --accent: #22d3ee;
-        --dark: #0f172a;
-        --darker: #020617;
-    }
-    
-    * {
-        scroll-behavior: smooth;
-    }
-    
-    body {
-        font-family: 'Outfit', sans-serif;
-        background: var(--darker);
-        color: #fff;
-        overflow-x: hidden;
-    }
-    
-    .heading-font {
-        font-family: 'Space Grotesk', sans-serif;
-    }
-    
-    .text-gradient {
-        background: linear-gradient(135deg, var(--accent), var(--primary), var(--secondary));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        background-size: 200% 200%;
-        animation: gradient-shift 4s ease infinite;
-    }
-    
-    @keyframes gradient-shift {
-        0%, 100% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-    }
-    
-    .bg-gradient {
-        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
-        background-size: 200% 200%;
-        animation: gradient-shift 6s ease infinite;
-    }
-    
-    .glass-effect {
-        background: rgba(255, 255, 255, 0.05);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    
-    .shadow-glow {
-        box-shadow: 0 0 60px rgba(99, 102, 241, 0.3);
-    }
-    
-    .btn-main {
-        position: relative;
-        overflow: hidden;
-        transition: all 0.3s ease;
-        z-index: 1;
-    }
-    
-    .btn-main::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-        transition: left 0.5s ease;
-        z-index: -1;
-    }
-    
-    .btn-main:hover::before {
-        left: 100%;
-    }
-    
-    .btn-main:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 40px rgba(99, 102, 241, 0.4);
-    }
-    
-    .float-up {
-        animation: floating 4s ease-in-out infinite;
-    }
-    
-    @keyframes floating {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-12px); }
-    }
-    
-    .bg-blob {
-        filter: blur(80px);
-        opacity: 0.4;
-        animation: blob-move 20s infinite alternate;
-    }
-    
-    @keyframes blob-move {
-        0% { transform: translate(0px, 0px) scale(1); }
-        33% { transform: translate(30px, -50px) scale(1.1); }
-        66% { transform: translate(-20px, 20px) scale(0.9); }
-        100% { transform: translate(0px, 0px) scale(1); }
-    }
-    
-    .card-lift {
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-    
-    .card-lift:hover {
-        transform: translateY(-12px) scale(1.02);
-    }
-    
-    .icon-animate {
-        transition: all 0.4s ease;
-    }
-    
-    .card-lift:hover .icon-animate {
-        transform: scale(1.2) rotate(10deg);
-    }
-    
-    .menu-link {
-        position: relative;
-    }
-    
-    .menu-link::after {
-        content: '';
-        position: absolute;
-        bottom: -4px;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background: linear-gradient(90deg, var(--primary), var(--accent));
-        transition: width 0.3s ease;
-    }
-    
-    .menu-link:hover::after {
-        width: 100%;
-    }
-    
-    .project-info {
-        background: linear-gradient(180deg, transparent 0%, rgba(2, 6, 23, 0.95) 100%);
-        opacity: 0;
-        transition: opacity 0.4s ease;
-    }
-    
-    .project-item:hover .project-info {
-        opacity: 1;
-    }
-    
-    .project-item:hover img {
-        transform: scale(1.1);
-    }
-    
-    .cursor-center {
-        width: 8px;
-        height: 8px;
-        background: var(--accent);
-        border-radius: 50%;
-        position: fixed;
-        pointer-events: none;
-        z-index: 9999;
-        transition: transform 0.1s ease;
-    }
-    
-    .cursor-ring {
-        width: 40px;
-        height: 40px;
-        border: 2px solid rgba(34, 211, 238, 0.5);
-        border-radius: 50%;
-        position: fixed;
-        pointer-events: none;
-        z-index: 9998;
-        transition: all 0.15s ease-out;
-    }
-    
-    @media (max-width: 768px) {
-        .cursor-center, .cursor-ring {
-            display: none;
-        }
-    }
-    
-    .sidebar-nav {
-        transform: translateX(100%);
-        transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    }
-    
-    .sidebar-nav.active {
-        transform: translateX(0);
-    }
-    
-    .scroll-marquee {
-        animation: marquee 20s linear infinite;
-    }
-    
-    @keyframes marquee {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-50%); }
-    }
-    
-    .char-animate {
-        display: inline-block;
-        opacity: 0;
-        transform: translateY(50px) rotateX(-90deg);
-    }
+  --primary: #6366f1;
+  --secondary: #ec4899;
+  --accent: #22d3ee;
+  --dark: #0f172a;
+  --darker: #020617;
+}
 
-    /* ================================================
-    TYPEWRITER EFFECT - NAME BANNER
-    Animated name display with typewriter effect
-    ================================================ */
+/* Smooth scrolling aur box-sizing sabhi elements par */
+* {
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
 
-    .typewriter-container {
-        box-shadow: 0 8px 32px rgba(34, 211, 238, 0.15);
-        border: 1px solid rgba(34, 211, 238, 0.3);
-        animation: scaleIn 0.6s ease-out 0.2s both;
-    }
+/* Main body font, dark background aur horizontal scroll lock */
+body {
+  font-family: "Outfit", sans-serif;
+  background: var(--darker);
+  color: #fff;
+  overflow-x: hidden;
+}
 
-    @keyframes scaleIn {
-        from {
-            opacity: 0;
-            transform: scale(0.95);
-        }
-        to {
-            opacity: 1;
-            transform: scale(1);
-        }
-    }
+/* Special display font headings ke liye */
+.heading-font {
+  font-family: "Space Grotesk", sans-serif;
+}
+/* --- End: 1. Root Variables & Global Base Styles --- */
 
-    .typewriter-name {
-        letter-spacing: 0.1em;
-        min-width: fit-content;
-        white-space: nowrap;
-    }
 
-    .typewriter-gradient {
-        background: linear-gradient(135deg, #22d3ee, #6366f1, #ec4899, #22d3ee);
-        background-size: 300% 300%;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        animation: gradient-shift 6s ease infinite, typewriter 4s steps(17, end) 0.5s 1 normal both;
-    }
+/* ============================================================================
+   2. GRADIENT TEXT, BACKGROUNDS & KEYFRAMES
+   Kaam: Animated gradient text, gradient buttons/badges aur color shift animation
+   ============================================================================ */
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent), var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
 
-    .typewriter-cursor {
-        background: linear-gradient(135deg, #22d3ee, #6366f1);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        animation: blink 1s infinite;
-        margin-left: 4px;
-        display: inline-block;
-        font-weight: bold;
-    }
+/* Gradient background position ko smooth move karne wali animation */
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
 
-    @keyframes typewriter {
-        from {
-            width: 0;
-            visibility: hidden;
-        }
-        to {
-            width: 100%;
-            visibility: visible;
-        }
-    }
+.bg-gradient {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+/* --- End: 2. Gradient Text, Backgrounds & Keyframes --- */
 
-    @keyframes blink {
-        0%, 50%, 100% {
-            opacity: 1;
-        }
-        25%, 75% {
-            opacity: 0;
-        }
-    }
 
-    /* Image Container - Adjust width and height here */
-    .image-container {
-        width: 100%;
-        height: auto;
-        max-width: 600px;
-        aspect-ratio: 1 / 1;
-    }
+/* ============================================================================
+   3. GLASSMORPHISM & SHADOW UTILITIES
+   Kaam: Frosted glass cards/navbar aur soft glow shadows
+   ============================================================================ */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
 
-    /* Image Position Control - Profile pic styling */
-    .profile-pic img {
-        object-fit: contain;
-        object-position: center;
-        width: 100%;
-        height: 100%;
-    }
+.shadow-glow {
+  box-shadow: 0 20px 60px rgba(99, 102, 241, 0.25);
+}
+/* --- End: 3. Glassmorphism & Shadow Utilities --- */
+
+
+/* ============================================================================
+   4. PRIMARY BUTTON & SHINE SWEEP EFFECT
+   Kaam: Main CTA buttons par hover lift aur shine line animation
+   ============================================================================ */
+.btn-main {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+/* Button ke upar guzarne wali shine streak */
+.btn-main::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+  z-index: -1;
+}
+
+.btn-main:hover::before {
+  left: 100%;
+}
+
+.btn-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(99, 102, 241, 0.4);
+}
+/* --- End: 4. Primary Button & Shine Sweep Effect --- */
+
+
+/* ============================================================================
+   5. FLOATING & AMBIENT BACKGROUND BLOBS
+   Kaam: Hero elements ka upar-niche float aur background blur blobs ki movement
+   ============================================================================ */
+.float-up {
+  animation: floating 4.5s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.bg-blob {
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: blob-move 20s infinite alternate;
+}
+
+@keyframes blob-move {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+/* --- End: 5. Floating & Ambient Background Blobs --- */
+
+
+/* ============================================================================
+   6. CARDS & NAVBAR MENU LINK HOVER EFFECTS
+   Kaam: Service/testimonial cards ka lift/icon rotation aur nav links ka underline
+   ============================================================================ */
+.card-lift {
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-lift:hover {
+  transform: translateY(-8px);
+}
+
+.icon-animate {
+  transition: all 0.35s ease;
+}
+
+.card-lift:hover .icon-animate {
+  transform: scale(1.12) rotate(6deg);
+}
+
+.menu-link {
+  position: relative;
+}
+
+/* Link ke niche gradient underline grow effect */
+.menu-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.3s ease;
+}
+
+.menu-link:hover::after {
+  width: 100%;
+}
+/* --- End: 6. Cards & Navbar Menu Link Hover Effects --- */
+
+
+/* ============================================================================
+   7. PORTFOLIO PROJECT CARDS & GITHUB LINK
+   Kaam: Dynamic project cards ke hover overlay, image zoom aur GitHub button style
+   ============================================================================ */
+.project-item {
+  position: relative;
+}
+
+/* Hover ya focus par project title, description aur GitHub link dikhane ka overlay */
+.project-info {
+  background: linear-gradient(180deg, rgba(2, 6, 23, 0.15) 0%, rgba(2, 6, 23, 0.94) 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.project-item:hover .project-info,
+.project-item:focus-within .project-info {
+  opacity: 1;
+}
+
+/* Project image ka smooth zoom effect */
+.project-item:hover .project-img {
+  transform: scale(1.08);
+}
+
+/* Project card ke andar GitHub button ki styling */
+.project-github {
+  color: #f9fafb;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.project-github:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+/* --- End: 7. Portfolio Project Cards & GitHub Link --- */
+
+
+/* ============================================================================
+   8. CUSTOM CURSOR (DESKTOP ONLY)
+   Kaam: Center dot aur outer ring cursor (mobile par hidden)
+   ============================================================================ */
+.cursor-center {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease;
+}
+
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(34, 211, 238, 0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.15s ease-out;
+}
+
+/* Mobile screens par custom cursor off */
+@media (max-width: 768px) {
+  .cursor-center,
+  .cursor-ring {
+    display: none;
+  }
+}
+/* --- End: 8. Custom Cursor --- */
+
+
+/* ============================================================================
+   9. MOBILE SIDEBAR & TECH MARQUEE STRIP
+   Kaam: Mobile slide-in menu aur continuous horizontal tech stack marquee
+   ============================================================================ */
+.sidebar-nav {
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.sidebar-nav.active {
+  transform: translateX(0);
+}
+
+.scroll-marquee {
+  animation: marquee 22s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+/* --- End: 9. Mobile Sidebar & Tech Marquee Strip --- */
+
+
+/* ============================================================================
+   10. TYPEWRITER NAME BANNER
+   Kaam: Top floating banner ka border, scale entrance, gradient text aur cursor blink
+   ============================================================================ */
+.typewriter-container {
+  box-shadow: 0 8px 32px rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  animation: scaleIn 0.6s ease-out 0.2s both;
+  overflow: visible;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.typewriter-name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  line-height: 1.2;
+  min-height: 1.2em;
+  max-width: 155px;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .typewriter-name {
+    max-width: 230px;
+  }
+}
+
+.tw-char {
+  display: inline-block;
+  position: relative;
+  line-height: 1.2;
+}
+/* Naya letter type hote waqt upar se jump karke aata hai */
+.tw-char.tw-enter {
+  animation: twJumpIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Delete hote waqt letter udte hue upar/side mein nikalta hai */
+.tw-char.tw-fly-out {
+  animation: twFlyOut 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes twJumpIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.75);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(3px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes twFlyOut {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, -24px) rotate(14deg) scale(0.65);
+  }
+}
+
+.typewriter-gradient {
+  background: linear-gradient(135deg, #22d3ee, #6366f1, #ec4899, #22d3ee);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 6s ease infinite;
+}
+
+.typewriter-cursor {
+  background: linear-gradient(135deg, #22d3ee, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: blink 1s infinite;
+  margin-left: 3px;
+  display: inline-block;
+  font-weight: bold;
+}
+
+@keyframes blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+/* --- End: 10. Typewriter Name Banner --- */
+
+
+/* ============================================================================
+   11. PROFILE IMAGE FRAME (LAPTOP & MOBILE SAFE)
+   Kaam: Hero profile photo container, aspect ratio aur face/top cropping control
+   ============================================================================ */
+.hero-visual-stage {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+  padding: 14px;
+}
+
+@media (min-width: 1024px) {
+  .hero-visual-stage {
+    max-width: 430px;
+    padding: 18px;
+  }
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 2rem;
+  overflow: hidden;
+}
+
+.profile-pic {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.75rem;
+  overflow: hidden;
+}
+
+/* object-position: center top se chehra/sir upar se cut nahi hota */
+.profile-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+/* --- End: 11. Profile Image Frame --- */
+
+
+/* ============================================================================
+   12. DATE TIME WIDGET STYLING & PER-UNIT FADE COLORS
+   Kaam: Clock card, digit drop/slide animations, hour/minute/second colors aur day/date
+   ============================================================================ */
+.datetime-widget {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 24px;
+  border-radius: 18px;
+  background: rgba(17, 24, 39, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f9fafb;
+  font-family: system-ui, -apple-system, sans-serif;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+.time {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.85rem;
+  font-weight: 700;
+  height: 2.6rem;
+}
+
+@media (min-width: 640px) {
+  .time {
+    font-size: 2.2rem;
+    height: 3rem;
+  }
+}
+
+/* Har character/digit ka clip box */
+.digit-box {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2px;
+  min-width: 0.72em;
+  height: 1.35em;
+  overflow: hidden;
+}
+
+/* AM / PM ke 'M' jaise wide letter ke liye extra width */
+.digit-box[data-unit="period"] {
+  min-width: 1.05em;
+}
+
+.digit-box.space {
+  min-width: 0.35em;
+}
+
+/* Har second smooth color fade transition */
+.digit {
+  position: relative;
+  display: inline-block;
+  line-height: 1.25em;
+  white-space: nowrap;
+  color: var(--unit-color, #38bdf8);
+  transition: color 0.7s ease-in-out;
+}
+
+/* Purane digit ke niche slide out hone ki animation */
+.digit.exit {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  transform: translateX(-50%);
+  animation: slideOut 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Naye digit ke upar se drop in hone ki animation */
+.digit.enter {
+  animation: dropIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hour, Minute, Second aur AM/PM/Separator ke alag-alag color variables */
+.digit-box[data-unit="hour"] {
+  --unit-color: var(--hour-color, #38bdf8);
+}
+
+.digit-box[data-unit="minute"] {
+  --unit-color: var(--minute-color, #34d399);
+}
+
+.digit-box[data-unit="second"] {
+  --unit-color: var(--second-color, #f472b6);
+}
+
+.digit-box[data-unit="separator"],
+.digit-box[data-unit="period"] {
+  --unit-color: var(--other-color, #e2e8f0);
+}
+
+@keyframes dropIn {
+  0% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  0% {
+    transform: translate(-50%, 0%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, 110%) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.day {
+  margin-top: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fbbf24;
+}
+
+.date {
+  margin-top: 2px;
+  font-size: 0.9rem;
+  color: #d1d5db;
+}
+/* --- End: 12. Date Time Widget Styling & Per-Unit Fade Colors --- */
