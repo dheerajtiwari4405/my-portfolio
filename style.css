@@ -594,3 +594,35 @@ body {
   color: #d1d5db;
 }
 /* --- End: 12. Date Time Widget Styling & Per-Unit Fade Colors --- */
+/* ============================================================================
+   13. PREMIUM FOOTER
+   Kaam: Footer links underline sweep, social icons lift aur responsive polish
+   ============================================================================ */
+.footer-link {
+  position: relative;
+}
+
+.footer-link::before {
+  content: "";
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--secondary));
+  transition: width 0.25s ease;
+  border-radius: 999px;
+}
+
+.footer-link:hover::before {
+  width: 12px;
+}
+
+.footer-social-btn {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.footer-social-btn:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+}
+/* --- End: 13. Premium Footer --- */

@@ -938,28 +938,139 @@
     </section>
 
     <!-- ======================================================================
-         FOOTER: Copyright notice & footer share shortcut
+         FOOTER: Premium multi-column footer with brand, links, contact & share
          ====================================================================== -->
-    <footer class="py-8 border-t border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left"
-        >
-          <div class="text-2xl font-bold heading-font">
-            <span class="text-gradient">DT.</span>
+    <footer class="relative z-10 mt-12 border-t border-white/10 bg-[#020617]/75 backdrop-blur-xl">
+      <!-- Top Subtle Accent Line -->
+      <div class="h-px w-full bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+        <!-- Main Footer Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+          <!-- Brand & Bio Column -->
+          <div class="lg:col-span-5 space-y-4">
+            <a href="#home" class="inline-flex items-center gap-2 text-2xl sm:text-3xl font-bold heading-font">
+              <span class="text-gradient">DT.</span>
+              <span class="text-xs font-semibold uppercase tracking-widest px-2.5 py-1 rounded-full glass-effect text-cyan-300 border border-cyan-400/20">
+                MERN Developer
+              </span>
+            </a>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed max-w-md">
+              Crafting fast, responsive, and visually bold web applications with modern full-stack architecture and clean UI/UX.
+            </p>
+
+            <!-- Social Links -->
+            <div class="flex items-center gap-3 pt-1">
+              <a
+                href="https://github.com/dheerajtiwari4405"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                class="footer-social-btn w-10 h-10 rounded-xl glass-effect flex items-center justify-center text-gray-300 hover:text-white transition"
+              >
+                <i class="fab fa-github"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/dheeraj-tiwari-6b4788321?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                class="footer-social-btn w-10 h-10 rounded-xl glass-effect flex items-center justify-center text-gray-300 hover:text-cyan-400 transition"
+              >
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a
+                href="https://x.com/DheerajTiwmgwa"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X Twitter"
+                class="footer-social-btn w-10 h-10 rounded-xl glass-effect flex items-center justify-center text-gray-300 hover:text-white transition"
+              >
+                <i class="fab fa-x-twitter"></i>
+              </a>
+              <a
+                href="https://www.instagram.com/pt.dheerajtiwari4405?igsh=MXR0cm1ubnN2b3VxOA=="
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                class="footer-social-btn w-10 h-10 rounded-xl glass-effect flex items-center justify-center text-gray-300 hover:text-pink-400 transition"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+            </div>
           </div>
-          <div class="text-sm text-gray-400">
-            © 2026 Dheeraj Tiwari. Crafted with
-            <i class="fas fa-heart text-pink-400"></i> and lots of coffee.
+
+          <!-- Quick Navigation Links -->
+          <div class="lg:col-span-3 space-y-4">
+            <h4 class="text-sm font-bold uppercase tracking-wider text-white heading-font">
+              Navigation
+            </h4>
+            <ul class="space-y-2.5 text-sm text-gray-400">
+              <li><a href="#home" class="footer-link inline-flex items-center gap-2 hover:text-cyan-400 transition">Home</a></li>
+              <li><a href="#about" class="footer-link inline-flex items-center gap-2 hover:text-cyan-400 transition">About</a></li>
+              <li><a href="#services" class="footer-link inline-flex items-center gap-2 hover:text-cyan-400 transition">Services</a></li>
+              <li><a href="#portfolio" class="footer-link inline-flex items-center gap-2 hover:text-cyan-400 transition">Portfolio</a></li>
+              <li><a href="#testimonials" class="footer-link inline-flex items-center gap-2 hover:text-cyan-400 transition">Testimonials</a></li>
+              <li><a href="#contact" class="footer-link inline-flex items-center gap-2 hover:text-cyan-400 transition">Contact</a></li>
+            </ul>
           </div>
-          <button
-            type="button"
-            data-share-trigger
-            class="glass-effect px-4 py-2 rounded-full text-xs sm:text-sm font-medium hover:bg-white/10 transition inline-flex items-center gap-2"
-          >
-            <i class="fas fa-share-nodes text-cyan-400"></i>
-            <span class="share-label">Share Portfolio</span>
-          </button>
+
+          <!-- Direct Connect & Share Column -->
+          <div class="lg:col-span-4 space-y-4">
+            <h4 class="text-sm font-bold uppercase tracking-wider text-white heading-font">
+              Connect &amp; Share
+            </h4>
+            <div class="space-y-3 text-sm text-gray-300">
+              <a
+                href="mailto:dheerajtiwari@gmail.com"
+                class="flex items-center gap-3 text-gray-300 hover:text-cyan-400 transition break-all"
+              >
+                <span class="w-8 h-8 rounded-lg glass-effect flex items-center justify-center text-cyan-400 shrink-0">
+                  <i class="fas fa-envelope text-xs"></i>
+                </span>
+                <span>dheerajtiwari@gmail.com</span>
+              </a>
+
+              <a
+                href="tel:+917007830157"
+                class="flex items-center gap-3 text-gray-300 hover:text-cyan-400 transition"
+              >
+                <span class="w-8 h-8 rounded-lg glass-effect flex items-center justify-center text-pink-400 shrink-0">
+                  <i class="fas fa-phone text-xs"></i>
+                </span>
+                <span>+91 7007830157</span>
+              </a>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a
+                href="#contact"
+                class="btn-main bg-gradient px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
+              >
+                Start a Project <i class="fas fa-arrow-right text-xs"></i>
+              </a>
+
+              <button
+                type="button"
+                data-share-trigger
+                class="glass-effect px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium hover:bg-white/10 transition inline-flex items-center gap-2"
+              >
+                <i class="fas fa-share-nodes text-cyan-400"></i>
+                <span class="share-label">Share Portfolio</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-gray-400">
+          <p class="text-center sm:text-left">
+            © <span id="footerYear">2026</span> <span class="text-gray-200 font-medium">Dheeraj Tiwari</span>. Crafted with
+            <i class="fas fa-heart text-pink-400 mx-0.5"></i> &amp; clean code.
+          </p>
+          <p class="text-gray-500">
+            Built for web &amp; mobile experiences
+          </p>
         </div>
       </div>
     </footer>
