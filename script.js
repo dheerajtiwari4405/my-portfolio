@@ -426,6 +426,7 @@ const projectCardTemplate = document.getElementById("projectCardTemplate");
 const projectsData = [
   {
     image: "https://plus.unsplash.com/premium_photo-1733248827191-fb128d7fd10c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    projectName: "Weather App",
     description: "Real-time weather information with a clean interface.",
     githubLink: " https://dheerajtiwari4405.github.io/weather-app/"
   },
