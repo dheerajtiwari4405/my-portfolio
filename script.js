@@ -459,6 +459,12 @@ const projectsData = [
     projectName: "Counter App",
     description: "A simple counter application with a clean interface.",
     githubLink: "https://dheerajtiwari4405.github.io/counter-app/"
+  },
+  {
+    image: "https://plus.unsplash.com/premium_photo-1770595455538-71f28568e412?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    projectName: "random color generator",
+    description: "A random color generator with a clean interface.",
+    githubLink: "https://dheerajtiwari4405.github.io/random-color-generator/"
   }
 ];
 
